@@ -1,0 +1,296 @@
+﻿<Window x:Class="ProductionPlanning006.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:oxy="http://oxyplot.org/wpf"
+        Title="سیستم جامع مدیریت تولید (Detailed ML Version) - Pp006" Height="950" Width="1350"
+        FlowDirection="RightToLeft" FontFamily="Tahoma" FontSize="13"
+        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded" Closing="Window_Closing">
+
+    <Window.Resources>
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="AlternatingRowBackground" Value="#EAF6FF"/>
+            <Setter Property="GridLinesVisibility" Value="All"/>
+            <Setter Property="RowHeight" Value="25"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="3"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#F0F2F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#2C3E50" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="مدیریت تولید بیسکویت  " Foreground="White" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="پروژه فعال:" Foreground="White" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBox Name="txtProjectName" Width="200" Height="30" FontWeight="Bold"/>
+                    <TextBlock Name="txtCurrentProjectId" Text="(پروژه جدید)" Foreground="#BDC3C7" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="10" Name="MainTabControl">
+
+            <TabItem Header="📂 پروژه‌ها" Background="#F1C40F">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="بارگذاری پروژه" Click="BtnLoadProject_Click" Width="150" Height="35" Background="#3498DB" Foreground="White" Margin="0,0,10,0"/>
+                        <Button Content="پروژه جدید" Click="BtnNewProject_Click" Width="150" Height="35" Background="#95A5A6" Foreground="White"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" Name="dgProjects" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="شناسه" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="نام پروژه" Binding="{Binding ProjectName}" Width="200"/>
+                            <DataGridTextColumn Header="تاریخ ایجاد" Binding="{Binding CreatedDate}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📝 ورودی داده‌ها">
+                <ScrollViewer>
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                            <GroupBox Header="محدودیت‌ها" BorderBrush="#3498DB" Background="White">
+                                <Grid Margin="5">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="50"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="حداکثر استخدام:" Grid.Row="0"/>
+                                    <TextBox Name="txtMaxHiring" Grid.Row="0" Grid.Column="1"/>
+                                    <TextBlock Text="حداکثر روز اضافه:" Grid.Row="1"/>
+                                    <TextBox Name="txtMaxOvertimeDays" Grid.Row="1" Grid.Column="1"/>
+                                    <TextBlock Text="ظرفیت پیمانکاری:" Grid.Row="2"/>
+                                    <TextBox Name="txtSubcontractCap" Grid.Row="2" Grid.Column="1"/>
+                                    <TextBlock Text="نیروی اولیه:" Grid.Row="3"/>
+                                    <TextBox Name="txtInitialWorkers" Grid.Row="3" Grid.Column="1"/>
+                                </Grid>
+                            </GroupBox>
+                            <GroupBox Header="هزینه‌ها" Margin="0,10,0,0" BorderBrush="#E74C3C" Background="White">
+                                <Grid Margin="5">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                        <RowDefinition Height="30"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="50"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="نرخ ساعت:" Grid.Row="0"/>
+                                    <TextBox Name="txtLaborCostPerHour" Grid.Row="0" Grid.Column="1"/>
+                                    <TextBlock Text="درصد مستقیم:" Grid.Row="1"/>
+                                    <TextBox Name="txtDirectCostPercent" Grid.Row="1" Grid.Column="1"/>
+                                    <TextBlock Text="درصد نگهداری:" Grid.Row="2"/>
+                                    <TextBox Name="txtHoldingCostYearlyPercent" Grid.Row="2" Grid.Column="1"/>
+                                    <TextBlock Text="هزینه استخدام:" Grid.Row="3"/>
+                                    <TextBox Name="txtHiringCost" Grid.Row="3" Grid.Column="1"/>
+                                    <TextBlock Text="هزینه اخراج:" Grid.Row="4"/>
+                                    <TextBox Name="txtFiringCost" Grid.Row="4" Grid.Column="1"/>
+                                    <TextBlock Text="ضریب اضافه:" Grid.Row="5"/>
+                                    <TextBox Name="txtOvertimePremium" Grid.Row="5" Grid.Column="1"/>
+                                    <TextBlock Text="جریمه کسری:" Grid.Row="6"/>
+                                    <TextBox Name="txtShortageCost" Grid.Row="6" Grid.Column="1"/>
+                                </Grid>
+                            </GroupBox>
+                            <Button Content="💾 ذخیره و محاسبه (اجرای همه روش‌ها)" Click="BtnSaveAndCalculate_Click" Height="50" Margin="0,20,0,0" Background="#27AE60" Foreground="White" FontWeight="Bold"/>
+                        </StackPanel>
+                        <GroupBox Grid.Column="1" Header="جدول تقاضا (داده تاریخی)" BorderBrush="#8E44AD" Background="White">
+                            <DataGrid Name="dgDemandData" Margin="5" CanUserAddRows="True" IsReadOnly="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="دوره" Binding="{Binding Period}" Width="40"/>
+                                    <DataGridTextColumn Header="ماه" Binding="{Binding MonthName}" Width="70"/>
+                                    <DataGridTextColumn Header="روز کاری" Binding="{Binding WorkingDays}" Width="60"/>
+                                    <DataGridTextColumn Header="تقاضا" Binding="{Binding DemandManHours}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="📊 تثبیت (Level)">
+                <DataGrid Name="dgLevel" Margin="10">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="دوره" Binding="{Binding Period}"/>
+                        <DataGridTextColumn Header="تولید" Binding="{Binding Production}"/>
+                        <DataGridTextColumn Header="موجودی" Binding="{Binding Inventory}"/>
+                        <DataGridTextColumn Header="نیرو کار" Binding="{Binding Workforce}"/>
+                        <DataGridTextColumn Header="هزینه" Binding="{Binding TotalCost, StringFormat=N0}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="📈 برآورده کردن (Chase)">
+                <DataGrid Name="dgChase" Margin="10">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="دوره" Binding="{Binding Period}"/>
+                        <DataGridTextColumn Header="تولید" Binding="{Binding Production}"/>
+                        <DataGridTextColumn Header="استخدام" Binding="{Binding Hiring}"/>
+                        <DataGridTextColumn Header="اخراج" Binding="{Binding Firing}"/>
+                        <DataGridTextColumn Header="نیرو کار" Binding="{Binding Workforce}"/>
+                        <DataGridTextColumn Header="هزینه" Binding="{Binding TotalCost, StringFormat=N0}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="📉 ترسیمی">
+                <oxy:PlotView Name="plotGraphical" Margin="10"/>
+            </TabItem>
+
+            <TabItem Header="🧠 جزئیات استراتژی هوشمند (ML.NET)" Background="#DCE775">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="این جدول نشان می‌دهد هوش مصنوعی چه برنامه‌ای (استخدام، تولید، اضافه‌کاری) برای رسیدن به کمترین هزینه پیشنهاد داده است:" Margin="0,0,0,10" FontWeight="Bold"/>
+
+                    <DataGrid Grid.Row="1" Name="dgSmartML" Margin="0,10,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="دوره" Binding="{Binding Period}" Width="50"/>
+                            <DataGridTextColumn Header="نیرو کار (ثابت/متغیر)" Binding="{Binding Workforce}" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="تولید عادی" Binding="{Binding Production}"/>
+                            <DataGridTextColumn Header="اضافه کاری" Binding="{Binding Overtime}"/>
+                            <DataGridTextColumn Header="پیمانکاری" Binding="{Binding Subcontract}"/>
+                            <DataGridTextColumn Header="استخدام" Binding="{Binding Hiring}"/>
+                            <DataGridTextColumn Header="اخراج" Binding="{Binding Firing}"/>
+                            <DataGridTextColumn Header="موجودی انبار" Binding="{Binding Inventory}"/>
+                            <DataGridTextColumn Header="هزینه کل دوره" Binding="{Binding TotalCost, StringFormat=N0}" FontWeight="Bold"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🔮 پیش‌بینی آینده">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <GroupBox Header="پنل یادگیری ماشین" Padding="10" BorderBrush="#8E44AD">
+                            <StackPanel>
+                                <Button Content="آموزش مدل و پیش‌بینی آینده" Click="BtnTrainML_Click" Height="40" Background="#9B59B6" Foreground="White" FontWeight="Bold"/>
+                                <Grid Margin="0,15,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="دقت مدل (R²):" FontWeight="Bold"/>
+                                        <TextBlock Name="txtR2" Text="-" FontSize="16" Foreground="#27AE60"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="میانگین خطا (RMSE):" FontWeight="Bold"/>
+                                        <TextBlock Name="txtRMSE" Text="-" FontSize="16" Foreground="#C0392B"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="پیش‌بینی 6 دوره آینده" Margin="0,10,0,0" BorderBrush="#2980B9">
+                            <DataGrid Name="dgForecast" Height="200" IsReadOnly="True">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="دوره آینده" Binding="{Binding Period}"/>
+                                    <DataGridTextColumn Header="روز کاری" Binding="{Binding WorkingDays}"/>
+                                    <DataGridTextColumn Header="تقاضای پیش‌بینی شده" Binding="{Binding ForecastedDemand, StringFormat=N0}" FontWeight="Bold"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </GroupBox>
+                    </StackPanel>
+                    <GroupBox Grid.Column="1" Header="تحلیل تطبیق مدل" BorderBrush="#2ECC71">
+                        <oxy:PlotView Name="plotMLAnalysis"/>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="⚖️ مقایسه کامل">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid Name="dgComparison" IsReadOnly="True" Margin="10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="نام استراتژی" Binding="{Binding MethodName}" Width="200" FontWeight="Bold"/>
+                            <DataGridTextColumn Header="هزینه کل" Binding="{Binding TotalCost, StringFormat=N0}" Width="120" FontWeight="Bold" Foreground="#C0392B"/>
+                            <DataGridTextColumn Header="مجموع استخدام" Binding="{Binding TotalHiring, StringFormat=N0}" Width="100"/>
+                            <DataGridTextColumn Header="مجموع اخراج" Binding="{Binding TotalFiring, StringFormat=N0}" Width="100"/>
+                            <DataGridTextColumn Header="کل اضافه کاری (ساعت)" Binding="{Binding TotalOvertime, StringFormat=N0}" Width="120"/>
+                            <DataGridTextColumn Header="کل پیمانکاری (ساعت)" Binding="{Binding TotalSubcontract, StringFormat=N0}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <oxy:PlotView Grid.Row="1" Name="plotComparison"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🧪 آزمون و خطا">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="نیروی کار: "/>
+                        <TextBox Name="txtTrialWorkers" Text="390" Width="60"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" Name="dgTrial" Margin="10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="دوره" Binding="{Binding Period}"/>
+                            <DataGridTextColumn Header="تولید عادی" Binding="{Binding Production}"/>
+                            <DataGridTextColumn Header="اضافه کاری" Binding="{Binding Overtime}"/>
+                            <DataGridTextColumn Header="پیمانکاری" Binding="{Binding Subcontract}"/>
+                            <DataGridTextColumn Header="هزینه کل" Binding="{Binding TotalCost, StringFormat=N0}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="🔄 تعدیل نیرو">
+                <DataGrid Name="dgLeveling" Margin="10">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="دوره" Binding="{Binding Period}"/>
+                        <DataGridTextColumn Header="نیرو کار" Binding="{Binding Workforce}"/>
+                        <DataGridTextColumn Header="استخدام" Binding="{Binding Hiring}"/>
+                        <DataGridTextColumn Header="اخراج" Binding="{Binding Firing}"/>
+                        <DataGridTextColumn Header="هزینه کل" Binding="{Binding TotalCost, StringFormat=N0}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
